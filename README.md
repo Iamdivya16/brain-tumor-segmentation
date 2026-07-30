@@ -1,53 +1,79 @@
-# 🧠 Brain Tumor Segmentation (BTS) using UNet
+# Brain Tumor Segmentation using UNet
 
-This project provides an in-depth approach to brain tumor segmentation from MRI images using the UNet model architecture. The implementation is developed in PyTorch and utilizes image segmentation techniques to identify tumor regions within MRI scans. A comprehensive training, validation, and testing pipeline is implemented to evaluate model performance with metrics such as Dice coefficient, Intersection over Union (IoU), and Binary Cross-Entropy loss combined with Dice loss.
+This project uses the **UNet deep learning model** to automatically segment brain tumors from MRI images. The model is built using **PyTorch** and deployed as an interactive web application using **Gradio** and **Hugging Face Spaces**.
 
-🔗 **Live Demo:** [huggingface.co/spaces/itsdivs8/brain_mri_segmentation](https://huggingface.co/spaces/itsdivs8/brain_mri_segmentation)
-
----
-
-## Table of Contents
-1. **Introduction**
-2. **Dataset**
-3. **Model Architecture**
-4. **Training and Evaluation**
-5. **Results**
-6. **Usage Instructions**
+**Live Demo:** https://huggingface.co/spaces/itsdivs8/brain_mri_segmentation
 
 ---
 
-## Introduction
+## Project Highlights
 
-This project leverages deep learning for automatic brain tumor segmentation on MRI images. The UNet architecture was chosen for its effective feature extraction and spatial reconstruction capabilities, making it well-suited for medical image segmentation.
+- Built a brain tumor segmentation model using the UNet architecture.
+- Achieved **94.62% Dice Score** and **79.76% IoU** on the test dataset.
+- Trained the model using MRI images and corresponding tumor masks.
+- Deployed the application on Hugging Face Spaces for real-time predictions.
+
+---
+
+## Tech Stack
+
+- Python
+- PyTorch
+- OpenCV
+- NumPy
+- Gradio
+- Hugging Face Spaces
 
 ---
 
 ## Dataset
 
-The dataset, downloaded from [Kaggle](https://www.kaggle.com/datasets/mateuszbuda/lgg-mri-segmentation), contains MRI scans with corresponding mask images that label tumor regions. The dataset is preprocessed and split into training, validation, and test sets.
+The model was trained using the **LGG MRI Segmentation Dataset** from Kaggle.
+
+**Dataset:** https://www.kaggle.com/datasets/mateuszbuda/lgg-mri-segmentation
+
+The dataset contains:
+- MRI brain images
+- Corresponding tumor masks
+
+The data was preprocessed and split into training, validation, and testing sets before training the model.
 
 ---
 
 ## Model Architecture
 
-The UNet model architecture consists of an encoder-decoder structure with skip connections that help retain spatial information. Convolutional layers in the encoder extract features, and upsampling in the decoder reconstructs the segmented regions.
+The project uses the **UNet** architecture, which consists of:
+
+- **Encoder:** Extracts important features from MRI images.
+- **Decoder:** Reconstructs the segmentation mask.
+- **Skip Connections:** Preserve spatial information for accurate tumor localization.
+
+The model generates a pixel-wise segmentation mask that highlights the tumor region.
 
 ---
 
-## Training and Evaluation
+## Training
 
-The training process optimizes the combined Binary Cross-Entropy and Dice loss function to handle class imbalance. Performance metrics include:
+The model was trained using:
 
-- **Dice Coefficient**: Measures overlap between prediction and ground truth.
-- **IoU (Intersection over Union)**: Evaluates accuracy of the segmentation.
+- **Loss Function:** Binary Cross-Entropy + Dice Loss
+- **Optimizer:** Adam
+- **Epochs:** 30
 
-Training is performed over 30 epochs with an Adam optimizer and a learning rate scheduler to enhance learning stability.
+The combination of Binary Cross-Entropy and Dice Loss helps improve segmentation performance by addressing class imbalance and maximizing overlap between predicted and ground-truth masks.
+
+---
+
+## Evaluation Metrics
+
+The model performance was evaluated using:
+
+- **Dice Score:** Measures the overlap between the predicted and actual tumor masks.
+- **IoU (Intersection over Union):** Measures segmentation accuracy.
 
 ---
 
 ## Results
-
-The trained model achieves impressive segmentation accuracy on the test set:
 
 | Metric | Score |
 |--------|-------|
@@ -55,14 +81,35 @@ The trained model achieves impressive segmentation accuracy on the test set:
 | **IoU** | **79.76%** |
 | **Loss** | **0.255** |
 
-These results highlight the effectiveness of the UNet model for MRI brain tumor segmentation.
+The trained model achieved accurate brain tumor segmentation on the test dataset, demonstrating strong performance in identifying tumor regions from MRI images.
 
 ---
 
-## Usage Instructions
+## Live Demo
 
-1. Clone this repository
-2. Install dependencies: `pip install -r requirements.txt`
-3. Download the dataset from [Kaggle](https://www.kaggle.com/datasets/mateuszbuda/lgg-mri-segmentation)
-4. Run `Model.ipynb` to train the model (Google Colab with GPU recommended)
-5. Launch the web app: `python app.py` or visit the [Live Demo](https://huggingface.co/spaces/itsdivs8/brain_mri_segmentation)
+Try the deployed application here:
+
+https://huggingface.co/spaces/itsdivs8/brain_mri_segmentation
+
+---
+
+## Workflow
+
+```text
+MRI Image
+     │
+     ▼
+Preprocessing
+     │
+     ▼
+UNet Model
+     │
+     ▼
+Predicted Tumor Mask
+```
+
+---
+
+## Key Takeaway
+
+This project demonstrates a complete deep learning workflow—from data preprocessing and model training to evaluation and deployment. It highlights the practical application of the UNet architecture for accurate brain tumor segmentation from MRI images and showcases how AI can support medical image analysis.
