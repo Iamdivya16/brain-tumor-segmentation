@@ -2,10 +2,6 @@
 
 This project uses the **UNet deep learning model** to automatically segment brain tumors from MRI images. The model is built using **PyTorch** and deployed as an interactive web application using **Gradio** and **Hugging Face Spaces**.
 
-**Live Demo:** https://huggingface.co/spaces/itsdivs8/brain_mri_segmentation
-
----
-
 ## Project Highlights
 
 - Built a brain tumor segmentation model using the UNet architecture.
