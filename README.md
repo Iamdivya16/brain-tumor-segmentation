@@ -9,8 +9,6 @@ This project uses the **UNet deep learning model** to automatically segment brai
 - Trained the model using MRI images and corresponding tumor masks.
 - Deployed the application on Hugging Face Spaces for real-time predictions.
 
----
-
 ## Tech Stack
 
 - Python
@@ -19,8 +17,6 @@ This project uses the **UNet deep learning model** to automatically segment brai
 - NumPy
 - Gradio
 - Hugging Face Spaces
-
----
 
 ## Dataset
 
@@ -34,8 +30,6 @@ The dataset contains:
 
 The data was preprocessed and split into training, validation, and testing sets before training the model.
 
----
-
 ## Model Architecture
 
 The project uses the **UNet** architecture, which consists of:
@@ -45,8 +39,6 @@ The project uses the **UNet** architecture, which consists of:
 - **Skip Connections:** Preserve spatial information for accurate tumor localization.
 
 The model generates a pixel-wise segmentation mask that highlights the tumor region.
-
----
 
 ## Training
 
@@ -58,16 +50,12 @@ The model was trained using:
 
 The combination of Binary Cross-Entropy and Dice Loss helps improve segmentation performance by addressing class imbalance and maximizing overlap between predicted and ground-truth masks.
 
----
-
 ## Evaluation Metrics
 
 The model performance was evaluated using:
 
 - **Dice Score:** Measures the overlap between the predicted and actual tumor masks.
 - **IoU (Intersection over Union):** Measures segmentation accuracy.
-
----
 
 ## Results
 
@@ -79,15 +67,9 @@ The model performance was evaluated using:
 
 The trained model achieved accurate brain tumor segmentation on the test dataset, demonstrating strong performance in identifying tumor regions from MRI images.
 
----
-
 ## Live Demo
 
-Try the deployed application here:
-
 https://huggingface.co/spaces/itsdivs8/brain_mri_segmentation
-
----
 
 ## Workflow
 
@@ -103,8 +85,6 @@ UNet Model
      ▼
 Predicted Tumor Mask
 ```
-
----
 
 ## Key Takeaway
 
